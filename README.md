@@ -24,6 +24,84 @@ The feature selection techniques used are:
 3.Embedded Method
 
 # CODING AND OUTPUT:
-       # INCLUDE YOUR CODING AND OUTPUT SCREENSHOTS HERE
+
+# Cell 1 – Upload BMI dataset and perform Feature Scaling
+```
+import pandas as pd
+from google.colab import files
+from sklearn.preprocessing import StandardScaler, MinMaxScaler, MaxAbsScaler, RobustScaler
+
+uploaded = files.upload()
+bmi = pd.read_csv('bmi.csv')
+
+print("Original Dataset")
+display(bmi.head())
+
+X = bmi.select_dtypes(include='number').dropna()
+
+for name, scaler in {
+    'Standard': StandardScaler(),
+    'MinMax': MinMaxScaler(),
+    'MaxAbs': MaxAbsScaler(),
+    'Robust': RobustScaler()
+}.items():
+    print(name, "Scaling")
+    display(pd.DataFrame(scaler.fit_transform(X), columns=X.columns).head())
+```
+
+# OUT PUT
+
+<img width="737" height="768" alt="image" src="https://github.com/user-attachments/assets/20625e48-81a4-43d8-9db6-5185a15af3f7" />
+
+# Cell 2 – Upload Income dataset
+```
+uploaded = files.upload()
+income = pd.read_csv(list(uploaded.keys())[0])
+
+income = income.dropna().drop_duplicates()
+print("Income Dataset")
+display(income.head())
+
+print(income.info()
+```
+# OUTPUT
+
+<img width="1708" height="693" alt="image" src="https://github.com/user-attachments/assets/84a8a7cb-15fb-445a-bdc0-d57397bd0d06" />
+
+# Cell 3 – Feature Selection (Filter, Wrapper, Embedded)
+```
+from sklearn.preprocessing import LabelEncoder
+from sklearn.feature_selection import SelectKBest, chi2, RFE, SelectFromModel
+from sklearn.linear_model import LogisticRegression
+from sklearn.ensemble import RandomForestClassifier
+
+for col in income.select_dtypes(include='object').columns:
+    income[col] = LabelEncoder().fit_transform(income[col].astype(str))
+
+X = income.iloc[:, :-1]
+y = income.iloc[:, -1]
+
+print("Filter Method")
+filter_model = SelectKBest(chi2, k=min(5, X.shape[1]))
+filter_model.fit(X, y)
+print(X.columns[filter_model.get_support()].tolist())
+
+print("Wrapper Method")
+wrapper = RFE(LogisticRegression(max_iter=1000), n_features_to_select=min(5, X.shape[1]))
+wrapper.fit(X, y)
+print(X.columns[wrapper.support_].tolist())
+
+print("Embedded Method")
+embedded = RandomForestClassifier(random_state=42)
+embedded.fit(X, y)
+selector = SelectFromModel(embedded, prefit=True, threshold=-float('inf'), max_features=5)
+print(X.columns[selector.get_support()].tolist())
+```
+# OUTPUT
+<img width="758" height="252" alt="image" src="https://github.com/user-attachments/assets/05feb070-7e2d-42b2-bcfb-b125ea876e38" />
+
 # RESULT:
-       # INCLUDE YOUR RESULT HERE
+
+Feature Scaling techniques (Standard, MinMax, MaxAbs, and Robust) were successfully performed on the BMI dataset.
+
+Feature Selection techniques (Filter, Wrapper, and Embedded) were successfully performed on the Income dataset.
