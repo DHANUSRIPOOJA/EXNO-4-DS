@@ -105,3 +105,28 @@ print(X.columns[selector.get_support()].tolist())
 Feature Scaling techniques (Standard, MinMax, MaxAbs, and Robust) were successfully performed on the BMI dataset.
 
 Feature Selection techniques (Filter, Wrapper, and Embedded) were successfully performed on the Income dataset.
+
+
+## Summary – EX:04 Feature Scaling and Selection
+1. Library Comparison
+- Pandas: Used for loading and handling datasets. Alternative: NumPy.
+- Scikit-learn: Used for scaling and feature selection. Alternative: Statsmodels.
+- NumPy: Used for numerical operations. Alternative: SciPy.
+2. Method Comparison
+- Standard Scaler: Converts data to mean 0 and standard deviation 1.
+- MinMax Scaler: Scales values between 0 and 1.
+- MaxAbs Scaler: Scales values based on maximum absolute value.
+- Robust Scaler: Uses median and interquartile range.
+- Filter Method: Selects features using statistical scores (Chi-square).
+- Wrapper Method: Selects features using RFE and Logistic Regression.
+- Embedded Method: Selects important features using Random Forest.
+3. Function Comparison
+Used Function	Alternative Function
+read_csv()	read_excel()
+StandardScaler()	MinMaxScaler()
+MaxAbsScaler()	RobustScaler()
+SelectKBest()	SelectPercentile()
+RFE()	SequentialFeatureSelector()
+SelectFromModel()	feature_importances_
+fit_transform()	transform()
+Conclusion: Feature scaling brings numerical data to a common scale, while feature selection identifies the most important features and reduces unnecessary data.
